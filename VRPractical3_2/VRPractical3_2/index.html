@@ -3,15 +3,53 @@
     <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
     <script src="script.js"></script>
     <script src="snowman.js"></script>
+    <script src="snowflake.js"></script>
 
   </head>
     <body >
       <a-scene >
+      <a-entity id="car" position="-1 1 -1" rotation="0 -40 0">
+      <a-box position="0 0 0" rotation="0 0 0" width="3" height="1" depth="2" src="red.jpg"></a-box>
+      <a-box position="0 1 0" rotation="0 0 0" width="1.5" height="1" depth="2" src="red.jpg"></a-box>
+
+      <a-box position="-.4 0.6 0" rotation="0 180 35" width="1.5" depth="1.8" src="red.jpg"></a-box> 
+      <a-box position=".5 0.6 0" rotation="0 180 35" width="1.5" depth="1.8" src="red.jpg"></a-box> 
+
+      <a-cylinder position="-1 -.5 -1" rotation="90 0 0" radius=".4" height=".5"  color="BLACK"></a-cylinder>
+      <a-cylinder position="1 -.5 -1" rotation="90 0 0" radius=".4" height=".5"  color="BLACK"></a-cylinder>
+
+      <a-cylinder position="-1 -.5 1" rotation="90 0 0" radius=".4" height=".5" color="BLACK"></a-cylinder>
+      <a-cylinder position="1 -.5 1" rotation="90 0 0" radius=".4" height=".5" color="BLACK"></a-cylinder>
+
+      <a-circle position="1 -.5 1.3" rotation="180 0 0" radius=".3" src="rim.png" material="side: double"></a-circle>
+      <a-circle position="-1 -.5 1.3" rotation="180 0 0" radius=".3" src="rim.png" material="side: double"></a-circle>
+      <a-circle position="-1 -.5 -1.3" rotation="180 0 0" radius=".3" src="rim.png" material="side: double"></a-circle>
+      <a-circle position="1 -.5 -1.3" rotation="180 0 0" radius=".3" src="rim.png" material="side: double"></a-circle>
+
+      
+      <a-plane position="-.5 1 1.2" rotation="0 0 0" width=".6" height=".5" color="grey"></a-plane>
+      <a-plane position=".5 1 1.2" rotation="0 0 0" width=".6" height=".5" color="grey"></a-plane>
+      <a-plane position="-.5 1 -1.2" rotation="0 0 0" width=".6" height=".5" color="grey" material="side: double"></a-plane>
+      <a-plane position=".5 1 -1.2" rotation="0 0 0" width=".6" height=".5" color="grey" material="side: double"></a-plane>
+
+      <a-plane position="-1.6 .1 -.4" rotation="0 90 0" width=".6" height=".4" color="yellow" material="side: double"></a-plane>
+      <a-plane position="-1.6 .1 .4" rotation="0 90 0" width=".6" height=".4" color="red" material="side: double"></a-plane>
+  
+
+      <a-plane position="1.6 .1 -.4" rotation="0 90 0" width=".6" height=".4" color="yellow" material="side: double"></a-plane>
+      <a-plane position="1.6 .1 .4" rotation="0 90 0" width=".6" height=".4" color="red" material="side: double"></a-plane>
+
+      <a-plane position="-1.1 1 .01" rotation="35 90 0" width="1.8" height=".6" color="grey" material="side: double"></a-plane>
+      <a-plane position="1 1 -.01" rotation="-35 90 0" width="1.5" height=".6" color="grey" material="side: double"></a-plane>
+      </a-entity>
+
+       
+        
         <a-plane color="brown" position="0 0 -5" rotation="-90 0 0" width="50" height="50"></a-plane>
         <a-sky color="blue"></a-sky>
 
-        <a-camera position="0 2 0">
-          <a-cursor raycaster="objects: [interact]"></a-cursor>
+        <a-camera position="0 2 7">
+          <a-cursor ></a-cursor>
         </a-camera>
         
       </a-scene>

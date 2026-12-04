@@ -1,25 +1,19 @@
-let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
-let scene, snowmen = [ ];
-
+let scene;
+let cars = [];
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene")
-
-  for(let i = 0; i < 20; i++){
-    let x = rnd(-20,20);
-    let z = rnd(-20,20);
-    let snowman = new Snowman(x,z);
-    snowmen.push(snowman);
-  }
+  for(let r = -10; r < 10; r += 2)
+    for(let c = -10; c < 10; c += 2)
+      cars.push(new Car(r,c))
       
   loop();
 })
 
 function loop(){
-  if(snowman.snow) {
-    for(let i = 0; i < snowflakes.length; i++) {
-      snowflakes[i].fall();
-    }
+  for(let car of Cars){
+    car.update();
   }
+    
   window.requestAnimationFrame(loop);
 }
