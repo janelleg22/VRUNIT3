@@ -16,9 +16,10 @@ window.addEventListener("DOMContentLoaded",function() {
 })
 
 function loop(){
-  for(let snowman of snowmen){
-    snowman.spin();
+  if(snowman.snow) {
+    for(let i = 0; i < snowflakes.length; i++) {
+      snowflakes[i].fall();
+    }
   }
-    
   window.requestAnimationFrame(loop);
 }
