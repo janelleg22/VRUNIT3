@@ -11,8 +11,17 @@ class TrafficLight{
 
     this.obj.setAttribute("position",{x:this.x,y:this.y,z:this.z})
 
-    this.obj.addEventListener("click",()=>{
+    this.obj.addEventListener("mouseenter",()=>{
       this.flag = true;
+
+      if(this.flag){
+        this.obj.querySelector("#red").setAttribute("color","grey");
+        this.obj.querySelector("#green").setAttribute("color","green");
+      }
+    });
+    
+    this.obj.addEventListener("mouseleave",()=>{
+      this.flag = false;
 
       if(this.flag){
         this.obj.querySelector("#red").setAttribute("color","grey");
