@@ -1,17 +1,18 @@
-let scene;
-let cars = [];
+let scene, cars = [] , lights =[];
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene")
-  for(let r = -10; r < 10; r += 2)
-    for(let c = -10; c < 10; c += 2)
-      cars.push(new Car(r,c))
-      
+for(let c = -20; c < 20; c += 5){
+  cars.push(new Car(0,c));
+}
+for(let c = -15; c < 20; c += 10){
+    lights.push(new TrafficLight(5,c));
+  }
   loop();
 })
 
 function loop(){
-  for(let car of Cars){
+  for(let car of cars){
     car.update();
   }
     
