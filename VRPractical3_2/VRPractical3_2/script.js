@@ -1,4 +1,4 @@
-let scene, cars = [] , lights =[] , cones =[] houses=[];
+let scene, cars = [] , lights =[] , cones =[] , houses=[];
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene")
@@ -12,8 +12,8 @@ for(let c = -15; c < 20; c += 10){
 for(let c = -10; c < 10; c += 5) {
   cones.push(new Cone(3,c));
 }
-for(let c = -10; c < 10; c += 5) {
-  houses.push(new House(-15,c));
+for(let c = -10; c <= 20; c += 20) {
+  houses.push(new House(-6,c));
 }
   loop();
 })

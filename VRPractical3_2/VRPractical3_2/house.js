@@ -19,7 +19,7 @@ class House{
     scene.append(this.obj)
   }
   update(){
-    if( this.flag && this.y > -5 ){
+    if( this.flag && this.y > -10 ){
       this.y -= this.dy;
       this.obj.setAttribute("position",{x:this.x,y:this.y,z:this.z});
     }
