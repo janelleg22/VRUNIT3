@@ -25,7 +25,9 @@ function loop(){
   */
   for(let block of blocks){
     if(dart && distance(block.obj,dart.obj) < 1){
-      shrink();
+      block.shot= true;
+      block.shrink();
+      }
     }
   if(dart){
     dart.fly();
