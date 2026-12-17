@@ -20,7 +20,7 @@ let maze = [
   "x-xx-xxxxxxx-x-xxxxxxx-x-xxx-x-x",
   "x--x-------x-x---c---x-x---x-x-x",
   "xx-xxxxxxx-x-xxxxxxx-x-xxx-x-x-x",
-  "x------c--x-------x-x-----x----x",
+  "x------c--x-------x-------x----x",
   "x-xxxxxxx-xxxxxxx-x-xxxxxx-xxx-x",
   "x-------x----c--x-x-------x----x",
   "x-xxxxx-xxxxxxx-x-xxxxxx-xxxxx-x",
@@ -78,6 +78,7 @@ function loop(){
 
   for(let i = 0; i < coins.length; i++){
     coins[i].spin();
+    coins[i].update();
   }
   window.requestAnimationFrame( loop );
 }
