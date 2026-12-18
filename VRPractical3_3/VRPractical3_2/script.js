@@ -1,5 +1,5 @@
 let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
-let time_text, t = 60 , score_text, score = 0;
+let scene, coins=[], time_text, t = 60 , score_text, score = 0 , camera, doors =[];
 let maze = [
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "---c---x-----x--------c--------x",
@@ -7,7 +7,7 @@ let maze = [
   "x------x---x-x-----x---x----x--x",
   "xxxxxx-xxx-x-xxxxx-x-xxx-xx-x--x",
   "x----x-----x-----x-x------x-x--x",
-  "x-xx-xxxxxxx-xxx-x-xxxxxx-x-xxxx",
+  "x-xx-xdxxxxx-xxx-x-xxxxxx-x-xxdx",
   "x--x-----c---x---x---c--x-x----x",
   "x-xxxx-xxxxxxx-xxxxxxx--x-xxx--x",
   "x------x-----x-------x--x---x--x",
@@ -19,24 +19,21 @@ let maze = [
   "x----x------x---x---c--x-x---x-x",
   "x-xx-xxxxxxx-x-xxxxxxx-x-xxx-x-x",
   "x--x-------x-x---c---x-x---x-x-x",
-  "xx-xxxxxxx-x-xxxxxxx-x-xxx-x-x-x",
+  "xx-xxxxdxx-x-xxxxxxx-x-xxx-x-x-x",
   "x------c--x-------x-------x----x",
   "x-xxxxxxx-xxxxxxx-x-xxxxxx-xxx-x",
   "x-------x----c--x-x-------x----x",
-  "x-xxxxx-xxxxxxx-x-xxxxxx-xxxxx-x",
+  "x-xxxxx-xxxdxxx-x-xxxxxx-xxxxx-x",
   "x-----x---------x------c-------x",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-x",
 ];
-/* Challenge 2
-   Add appropriate classes to use as objects in your map.  Choose characters to represent these objects and position them on the map.   In Challenge 5 and 6, you will generate the map using the character representation of the objects you chose to place in the world. Get Creative!
-*/
 
-let scene, coins=[];
 
 window.addEventListener("DOMContentLoaded",function() {
     scene = document.querySelector("a-scene");
     time_text = document.getElementById("time");
     score_text = document.getElementById("score");
+    camera = document.querySelector("a-camera");
 
   for(let r = 0; r < maze.length; r++){
     /* Challenge 3
@@ -59,7 +56,10 @@ window.addEventListener("DOMContentLoaded",function() {
         let coin = new Coin(c, 1, r);
         coins.push(coin);
       }
-
+      else if(spot == "d"){
+        let door = new Door(c, 1, r);
+        doors.push(door);
+      }
     }
 
   }
@@ -74,11 +74,32 @@ function countdown(){
 }
 
 function loop(){
-  score_text.setAttribute("value",`Score: ${score}`);
-
   for(let i = 0; i < coins.length; i++){
     coins[i].spin();
     coins[i].update();
   }
+
+  for(let door of doors){
+    if(distance(door.obj,camera) < 1.7){
+      door.drop = true;
+    }
+  }
+
+  if(door.drop){
+    door.obj.object3D.position.y -= 0.025;
+  }
+
+  
   window.requestAnimationFrame( loop );
+}
+function distance(obj1,obj2){
+  let x1 = obj1.object3D.position.x;
+  let y1 = obj1.object3D.position.y;
+  let z1 = obj1.object3D.position.z;
+  let x2 = obj2.object3D.position.x;
+  let y2 = obj2.object3D.position.y;
+  let z2 = obj2.object3D.position.z;
+
+  let d = Math.sqrt(Math.pow(x1-x2,2) + Math.pow(y1-y2,2) + Math.pow(z1-z2,2));
+  return d;
 }

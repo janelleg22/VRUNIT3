@@ -3,6 +3,7 @@
     <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
     <script src="wall.js"></script>
     <script src="coin.js"></script>
+    <script src="door.js"></script>
     <script src="script.js"></script>
 
 
@@ -15,12 +16,14 @@
         <img id="gold" src="gold.jpg" />
         <img id="ground" src="ground.jpg" />
         <img id="stars" src="stars.jpg" />
+        <img id="door" src="door.png" />
+
     </a-assets>
 
       <a-plane position="0 0 0" rotation="-90 0 0" width="150" height="150" color="grey" src="#ground" repeat="30 30"></a-plane>
       <a-sky src="#stars" ></a-sky>
-      <a-camera position="0 5 0"> 
-        <a-cursor raycaster="objects: [clickable]">
+      <a-camera position="0 1 0"> 
+        <a-cursor raycaster="objects: [interact]">
           <a-text id="time" position="-2 1 -1" value="Time: " color="gold"></a-text>
           <a-text id="score" position="-2 0.5 -1" value="Score: " color="gold"></a-text>  
         </a-cursor>

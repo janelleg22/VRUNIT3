@@ -2,7 +2,7 @@ class Coin{
   constructor(x,y,z){
     this.x = x;
     this.y = y;
-    this.z = y;
+    this.z = z;
 
     this.a = 0;
     this.da = 1;
@@ -17,11 +17,13 @@ class Coin{
     this.obj.setAttribute("rotation",{x:90,y:0,z:90});
 
 
-    this.obj.setAttribute("clickable","");
+    this.obj.setAttribute("interact","");
 
     this.obj.addEventListener("click",()=>{
-      alert(1)
       this.flag = true;
+      score++;
+      score_text.setAttribute("value",`Score: ${score}`);
+
     });
     scene.append(this.obj)
   }
