@@ -64,7 +64,7 @@ window.addEventListener("DOMContentLoaded",function() {
 
   }
   countdown();
-  loop();  
+  setTimeout(loop, 200);  
 
 })
 function countdown(){
@@ -82,12 +82,14 @@ function loop(){
   for(let door of doors){
     if(distance(door.obj,camera) < 1.7){
       door.drop = true;
+      console.log(1);
+    }
+    if(door.drop){
+      dor.obj.object3D.position.y -= 0.025;
     }
   }
 
-  if(door.drop){
-    door.obj.object3D.position.y -= 0.025;
-  }
+  
 
   
   window.requestAnimationFrame( loop );
@@ -102,4 +104,4 @@ function distance(obj1,obj2){
 
   let d = Math.sqrt(Math.pow(x1-x2,2) + Math.pow(y1-y2,2) + Math.pow(z1-z2,2));
   return d;
-}
+}o
