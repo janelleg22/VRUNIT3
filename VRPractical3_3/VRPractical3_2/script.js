@@ -85,7 +85,7 @@ function loop(){
       console.log(1);
     }
     if(door.drop){
-      dor.obj.object3D.position.y -= 0.025;
+      door.obj.object3D.position.y -= 0.025;
     }
   }
 
