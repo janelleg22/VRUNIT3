@@ -1,5 +1,5 @@
 let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
-let scene, coins=[], time_text, t = 60 , score_text, score = 0 , camera, doors =[];
+let scene, coins=[], time_text, t = 60 , score_text, score = 0 , camera, doors =[] , spiders=[];
 let maze = [
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "---c---x-----x--------c--------x",
@@ -63,6 +63,10 @@ window.addEventListener("DOMContentLoaded",function() {
     }
 
   }
+  let spider = new Spider(5, 1, 5, "v");
+  spiders.push(spider);
+
+
   countdown();
   setTimeout(loop, 200);  
 
@@ -89,7 +93,9 @@ function loop(){
     }
   }
 
-  
+  for(let spider of spiders){
+    spider.move();
+  }
 
   
   window.requestAnimationFrame( loop );
