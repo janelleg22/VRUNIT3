@@ -1,5 +1,5 @@
 let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
-let scene, coins=[], time_text, t = 60 , score_text, score = 0 , camera, doors =[] , spiders=[];
+let scene, coins=[], time_text, t = 60 , score_text, score = 0 , camera, doors =[] , spiders=[] , walls=[];
 let maze = [
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "---c---x-----x--------c--------x",
@@ -50,7 +50,8 @@ window.addEventListener("DOMContentLoaded",function() {
        in the maze.  Create an instance of the corresponding object.
     */
          if(spot == "x"){
-        new Wall(c, 1, r);
+        let Wall = new Wall(c, 1, r);
+        walls.push(wall);
       }
       else if(spot == "c"){
         let coin = new Coin(c, 1, r);

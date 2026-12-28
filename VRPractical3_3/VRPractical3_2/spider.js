@@ -19,12 +19,17 @@ class Spider{
 
   move(){
     if(this.direction == "v"){
-      this.z += this.amt;
-    }
-    else if(this.direction == "h"){
       this.x += this.amt;
     }
+    else if(this.direction == "h"){
+      this.z += this.amt;
+    }
 
+    for(let w of walls){
+      if(distance(w.obj, this.obj) < 2){
+        this.amt = -this.amt;
+      }
+    }
     this.obj.setAttribute("position",{x:this.x, y:this.y, z:this.z});
   }
 }
