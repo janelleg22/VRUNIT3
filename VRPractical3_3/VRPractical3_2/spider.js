@@ -12,7 +12,7 @@ class Spider{
 
     this.obj = document.createElement("a-sphere");
     this.obj.setAttribute("material","src: #spiderskin");
-    this.obj.setAttribute("height", 5);
+    this.obj.setAttribute("height", .1);
     this.obj.setAttribute("position",{x:x,y:y,z:z});
     scene.append(this.obj);
   }
