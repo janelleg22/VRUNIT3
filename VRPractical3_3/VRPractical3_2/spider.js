@@ -6,13 +6,13 @@ class Spider{
     this.direction = direction;
 
     this.amt = 0.02;
-
+    let hit = false;
     this.a = 0;
     this.da = 1;
 
     this.obj = document.createElement("a-sphere");
     this.obj.setAttribute("material","src: #spiderskin");
-    this.obj.setAttribute("height", .1);
+    this.obj.setAttribute("radius", .3);
     this.obj.setAttribute("position",{x:x,y:y,z:z});
     scene.append(this.obj);
   }
@@ -26,9 +26,13 @@ class Spider{
     }
 
     for(let w of walls){
-      if(distance(w.obj, this.obj) < 2){
-        this.amt = -this.amt;
+      if(distance(w.obj, this.obj) < 1){
+        hit = true;
       }
+    }
+
+    if(hit){
+      this.amt = -this.amt;
     }
     this.obj.setAttribute("position",{x:this.x, y:this.y, z:this.z});
   }
