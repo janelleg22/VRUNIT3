@@ -64,9 +64,23 @@ window.addEventListener("DOMContentLoaded",function() {
     }
 
   }
-  let spider = new Spider(2, 1, 3, "v");
-  spiders.push(spider);
+  let spider1 = new Spider(2, 1, 3, "v");
+  spiders.push(spider1);
 
+  let spider2 = new Spider(2, 1, 9, "v");
+  spiders.push(spider2);
+
+  let spider3 = new Spider(2, 1, 19, "v");
+  spiders.push(spider3);
+
+  let spider4 = new Spider(6, 1, 4, "h");
+  spiders.push(spider4);
+
+  let spider5 = new Spider(18, 1, 4, "h");
+  spiders.push(spider5);
+
+  let spider6 = new Spider(30, 1, 18, "h");
+  spiders.push(spider6);
 
   countdown();
   setTimeout(loop, 200);  
