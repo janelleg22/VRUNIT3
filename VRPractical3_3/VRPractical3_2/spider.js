@@ -6,7 +6,6 @@ class Spider{
     this.direction = direction;
 
     this.amt = 0.02;
-    let hit = false;
     this.a = 0;
     this.da = 1;
 
@@ -25,15 +24,13 @@ class Spider{
       this.z += this.amt;
     }
 
+    this.obj.setAttribute("position",{x:this.x, y:this.y, z:this.z});
+
     for(let w of walls){
       if(distance(w.obj, this.obj) < 1){
-        hit = true;
+        this.amt = -this.amt;
       }
     }
 
-    if(hit){
-      this.amt = -this.amt;
-    }
-    this.obj.setAttribute("position",{x:this.x, y:this.y, z:this.z});
   }
 }
