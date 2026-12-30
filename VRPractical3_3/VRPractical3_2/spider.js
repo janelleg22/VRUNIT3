@@ -81,9 +81,6 @@ class Spider{
     leg4.setAttribute("rotation","0 0 -45");
     this.obj.append(leg4);
 
-
-
-
     scene.append(this.obj);
 
 
